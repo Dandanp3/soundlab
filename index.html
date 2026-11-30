@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoundLab — Áudio Digital</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="sidebar">
+ <div class="brand">
+  <strong>SoundLab</strong>
+  <span>Áudio digital · Sistemas Multimídia</span>
+ </div>
+ <div class="nav-links">
+  <button class="on" data-go="home">Início</button>
+  <small>Teoria</small>
+  <button data-go="teoria">Conceitos</button>
+  <button data-go="linha">Linha do tempo</button>
+  <small>Laboratórios</small>
+  <button data-go="lab">Amostragem e quantização</button>
+  <button data-go="midi">Sequenciador MIDI</button>
+  <small>Mídias do grupo</small>
+  <button data-go="midias">As 6 mídias</button>
+  <small>Avaliação</small>
+  <button data-go="quiz">Quiz</button>
+ </div>
+</nav>
+
+<main>
+
+<!-- ================= INÍCIO ================= -->
+<section id="home" class="on">
+ <header class="page-head">
+  <p class="eyebrow">Sistemas Multimídia</p>
+  <h1>Áudio digital</h1>
+  <p class="lead">Um material interativo sobre como o som vira dado. Escolha qualquer módulo abaixo, na ordem que preferir.</p>
+ </header>
+
+ <div class="module-grid">
+  <a href="#teoria" data-go="teoria" class="module"><span class="num">01</span><b>Conceitos</b><span>Som, digitalização, formatos, tratamento e glossário.</span></a>
+  <a href="#linha" data-go="linha" class="module"><span class="num">02</span><b>Linha do tempo</b><span>Do fonautógrafo de 1857 ao áudio espacial.</span></a>
+  <a href="#lab" data-go="lab" class="module"><span class="num">03</span><b>Amostragem e quantização</b><span>Veja e ouça o efeito de amostras e bits.</span></a>
+  <a href="#midi" data-go="midi" class="module"><span class="num">04</span><b>Sequenciador MIDI</b><span>Monte uma melodia e exporte um arquivo .mid.</span></a>
+  <a href="#midias" data-go="midias" class="module"><span class="num">05</span><b>As 6 mídias</b><span>Imagem, vetor, áudio, MIDI, vídeo e animação.</span></a>
+  <a href="#quiz" data-go="quiz" class="module"><span class="num">06</span><b>Quiz</b><span>Cinco perguntas sorteadas para testar o que aprendeu.</span></a>
+ </div>
+
+ <div class="card team">
+  <h3>Equipe</h3>
+  <ol>
+   <li><span>André Wanderley</span><span class="mono">01736869</span></li>
+   <li><span>Daniel Peixoto</span><span class="mono">01673082</span></li>
+   <li><span>Paulo Davi</span><span class="mono">01705616</span></li>
+   <li><span>Pedro Gustavo</span><span class="mono">01706527</span></li>
+   <li><span>Sidney Rodrigues</span><span class="mono">01877015</span></li>
+  </ol>
+ </div>
+</section>
+
+<!-- ================= CONCEITOS ================= -->
+<section id="teoria">
+ <header class="page-head">
+  <p class="eyebrow">Teoria</p>
+  <h1>Conceitos de áudio digital</h1>
+  <p class="lead">Do ar vibrando ao arquivo no computador: cada etapa explicada, com pequenos experimentos ao longo do caminho.</p>
+ </header>
+
+ <div class="tabs" data-tabs>
+  <button class="on">Som e onda</button><button>Digitalização</button><button>Formatos</button><button>Tratamento</button><button>Glossário</button>
+ </div>
+
+ <!-- SOM E ONDA -->
+ <div class="pane on">
+  <div class="card">
+   <h3>O que é o som?</h3>
+   <p>Som é uma <b>onda mecânica</b>: uma vibração que se propaga empurrando as moléculas do meio e criando regiões de <b>compressão</b> (pressão maior) e <b>rarefação</b> (pressão menor). Por isso o som não existe no vácuo. No ar a 20 °C ele viaja a cerca de <b>343 m/s</b>; na água, a cerca de 1.480 m/s; no aço, a mais de 5.000 m/s.</p>
+   <div class="facts">
+    <div class="fact"><b>Frequência (Hz)</b><span>Ciclos por segundo. Define a <b>altura</b>: grave ou agudo. A audição humana vai de ~20 Hz a 20 kHz, e o limite agudo cai com a idade.</span></div>
+    <div class="fact"><b>Amplitude</b><span>Tamanho da variação de pressão. Define a <b>intensidade</b> (volume) e é medida em decibéis (dB).</span></div>
+    <div class="fact"><b>Timbre</b><span>A “cor” do som. Depende dos <b>harmônicos</b> e da forma de onda: é o que diferencia violão e piano tocando a mesma nota.</span></div>
+    <div class="fact"><b>Comprimento de onda</b><span>λ = v ÷ f. Um Lá de 440 Hz no ar tem λ ≈ 0,78 m; um grave de 50 Hz tem quase 7 m.</span></div>
+   </div>
+  </div>
+  <div class="card">
+   <h3>Experimente: frequência, amplitude e timbre</h3>
+   <canvas id="wcv" width="800" height="180"></canvas>
+   <div class="grid2">
+    <label>Frequência: <b id="wvf">440</b> Hz<input type="range" id="wf" min="0" max="2000" value="895"></label>
+    <label>Amplitude: <b id="wva">70</b>%<input type="range" id="wa" min="5" max="100" value="70"></label>
+   </div>
+   <div class="row"><label>Forma de onda (timbre) <select id="wt"><option value="sine">Senoide (som puro)</option><option value="triangle">Triangular</option><option value="square">Quadrada</option><option value="sawtooth">Dente de serra</option></select></label><button class="btn p" id="wplay">Ouvir</button></div>
+   <p class="stat" id="winfo"></p>
+   <div class="note w">Comece com o volume baixo. Frequências muito graves podem não sair em alto-falantes de notebook, e as muito agudas podem não ser ouvidas por todos.</div>
+  </div>
+  <div class="card">
+   <h3>Escala de decibéis</h3>
+   <p class="stat">O dB é <b>logarítmico</b>: +10 dB equivale a 10× mais intensidade e é percebido como “o dobro do volume”. No áudio digital usamos o <b>dBFS</b>, em que 0 dBFS é o máximo possível e todo o resto é negativo. As barras em vermelho indicam níveis que podem causar dano auditivo.</p>
+   <div class="hb" id="dbs"></div>
+  </div>
+ </div>
+
+ <!-- DIGITALIZAÇÃO -->
+ <div class="pane">
+  <div class="card">
+   <h3>Do analógico ao digital</h3>
+   <p>O computador só guarda números. Digitalizar é transformar a tensão elétrica contínua que sai do microfone em uma sequência de números. Esse é o trabalho do <b>conversor A/D</b> (ADC). Na reprodução, o <b>conversor D/A</b> (DAC) faz o caminho inverso e gera de novo um sinal para o alto-falante.</p>
+   <div class="steps">
+    <div><em>1</em><b>Filtro anti-aliasing</b><span>Remove as frequências acima da metade da taxa de amostragem antes de medir.</span></div>
+    <div><em>2</em><b>Amostragem</b><span>Mede o sinal em intervalos regulares, por exemplo 44.100 vezes por segundo.</span></div>
+    <div><em>3</em><b>Quantização</b><span>Arredonda cada medida para o nível mais próximo entre 2<sup>b</sup> níveis possíveis.</span></div>
+    <div><em>4</em><b>Codificação</b><span>Grava os números em binário (PCM) e, se desejado, comprime o resultado.</span></div>
+   </div>
+  </div>
+  <div class="card">
+   <h3>Taxa de amostragem e o teorema de Nyquist–Shannon</h3>
+   <div class="formula">f<sub>amostragem</sub> &gt; 2 × f<sub>máxima do sinal</sub></div>
+   <p>Se a regra não for respeitada aparece o <b>aliasing</b>: frequências altas “se disfarçam” de frequências mais graves que não existiam no som original. É o mesmo efeito da roda de carro que parece girar para trás nos vídeos. Veja acontecer no <a href="#lab" data-go="lab">Laboratório de amostragem</a>.</p>
+   <div class="tw"><table class="t"><tr><th>Taxa</th><th>Maior frequência (Nyquist)</th><th>Uso típico</th></tr>
+    <tr><td><b>8 kHz</b></td><td>4 kHz</td><td>Telefonia (voz)</td></tr>
+    <tr><td><b>16 kHz</b></td><td>8 kHz</td><td>Chamadas de vídeo, reconhecimento de voz</td></tr>
+    <tr><td><b>44,1 kHz</b></td><td>22,05 kHz</td><td>CD de áudio, música</td></tr>
+    <tr><td><b>48 kHz</b></td><td>24 kHz</td><td>Vídeo, TV, cinema, streaming</td></tr>
+    <tr><td><b>96 / 192 kHz</b></td><td>48 / 96 kHz</td><td>Estúdio e áudio de alta resolução</td></tr></table></div>
+  </div>
+  <div class="card">
+   <h3>Profundidade de bits e quantização</h3>
+   <p>Cada bit a mais <b>dobra</b> o número de níveis e acrescenta cerca de <b>6 dB</b> de faixa dinâmica. O erro do arredondamento é chamado de <b>ruído de quantização</b>; quanto mais bits, menor ele fica.</p>
+   <div class="formula">SNR ≈ 6,02 × b + 1,76 dB</div>
+   <div class="tw"><table class="t"><tr><th>Bits</th><th>Níveis</th><th>Faixa dinâmica</th><th>Uso típico</th></tr>
+    <tr><td><b>8</b></td><td>256</td><td>≈ 48 dB</td><td>Jogos antigos, telefonia</td></tr>
+    <tr><td><b>16</b></td><td>65.536</td><td>≈ 96 dB</td><td>CD, distribuição de música</td></tr>
+    <tr><td><b>24</b></td><td>16,7 milhões</td><td>≈ 144 dB</td><td>Gravação em estúdio</td></tr>
+    <tr><td><b>32 float</b></td><td>vírgula flutuante</td><td>praticamente ilimitada</td><td>Processamento interno de editores (DAWs)</td></tr></table></div>
+  </div>
+  <div class="card">
+   <h3>Calculadora de tamanho de áudio PCM</h3>
+   <div class="row">
+    <label>Taxa <select id="csr"><option value="8000">8 kHz</option><option value="22050">22,05 kHz</option><option value="44100" selected>44,1 kHz</option><option value="48000">48 kHz</option><option value="96000">96 kHz</option><option value="192000">192 kHz</option></select></label>
+    <label>Bits <select id="cb"><option>8</option><option selected>16</option><option>24</option><option>32</option></select></label>
+    <label>Canais <select id="cch"><option value="1">Mono</option><option value="2" selected>Estéreo</option><option value="6">5.1</option></select></label>
+    <label>Duração <input type="number" id="cmin" min="0" max="600" step="0.5" value="3" class="num-input"> min</label>
+   </div>
+   <div class="kpis" id="cout"></div>
+   <p class="stat" id="cform"></p>
+  </div>
+ </div>
+
+ <!-- FORMATOS -->
+ <div class="pane">
+  <div class="card">
+   <h3>As quatro famílias de formatos</h3>
+   <div class="facts">
+    <div class="fact"><b>Sem compressão</b><span>PCM puro: WAV, AIFF. Máxima qualidade e edição rápida, mas arquivos grandes.</span></div>
+    <div class="fact"><b>Compressão sem perdas</b><span>FLAC, ALAC. Como um ZIP de áudio: ficam com 40–60% do tamanho e voltam bit a bit iguais ao original.</span></div>
+    <div class="fact"><b>Compressão com perdas</b><span>MP3, AAC, Ogg Vorbis, Opus. Descartam o que o ouvido quase não percebe e chegam a 1/10 do tamanho.</span></div>
+    <div class="fact"><b>Simbólico</b><span>MIDI. Não guarda som, e sim instruções (nota, duração, intensidade, instrumento). Poucos KB.</span></div>
+   </div>
+  </div>
+  <div class="card">
+   <h3>Comparativo de formatos</h3>
+   <div class="tw"><table class="t">
+    <tr><th>Formato</th><th>Tipo</th><th>Bitrate típico</th><th>Uso</th></tr>
+    <tr><td><b>WAV</b></td><td><span class="badge raw">sem compressão</span></td><td>1.411 kbps (CD)</td><td>Gravação e edição, Windows</td></tr>
+    <tr><td><b>AIFF</b></td><td><span class="badge raw">sem compressão</span></td><td>1.411 kbps</td><td>Equivalente ao WAV no macOS</td></tr>
+    <tr><td><b>FLAC</b></td><td><span class="badge lossless">sem perdas</span></td><td>≈ 700–1.000 kbps</td><td>Arquivamento, áudio hi-fi</td></tr>
+    <tr><td><b>ALAC</b></td><td><span class="badge lossless">sem perdas</span></td><td>≈ 700–1.000 kbps</td><td>Ecossistema Apple</td></tr>
+    <tr><td><b>MP3</b></td><td><span class="badge lossy">com perdas</span></td><td>128–320 kbps</td><td>Compatibilidade universal</td></tr>
+    <tr><td><b>AAC</b></td><td><span class="badge lossy">com perdas</span></td><td>96–256 kbps</td><td>YouTube, Apple Music, vídeos MP4</td></tr>
+    <tr><td><b>Ogg Vorbis</b></td><td><span class="badge lossy">com perdas</span></td><td>96–320 kbps</td><td>Jogos, formato aberto</td></tr>
+    <tr><td><b>Opus</b></td><td><span class="badge lossy">com perdas</span></td><td>6–256 kbps</td><td>WhatsApp, Discord, chamadas (baixa latência)</td></tr>
+    <tr><td><b>MIDI</b></td><td><span class="badge symbolic">simbólico</span></td><td>—</td><td>Composição, instrumentos eletrônicos</td></tr>
+   </table></div>
+  </div>
+  <div class="card">
+   <h3>Tamanho de uma música de 3 minutos</h3>
+   <div class="hb" id="fsz"></div>
+  </div>
+  <div class="card">
+   <h3>Como a compressão com perdas “engana” o ouvido</h3>
+   <p>Os codificadores usam um <b>modelo psicoacústico</b>, que descreve o que o ouvido humano consegue ou não perceber:</p>
+   <div class="facts">
+    <div class="fact"><b>Limiar de audição</b><span>Sons muito fracos em certas frequências nunca seriam ouvidos e são descartados.</span></div>
+    <div class="fact"><b>Mascaramento simultâneo</b><span>Um som forte “esconde” sons fracos de frequência próxima tocando ao mesmo tempo.</span></div>
+    <div class="fact"><b>Mascaramento temporal</b><span>Logo antes e logo depois de um som forte, sons fracos também ficam imperceptíveis.</span></div>
+    <div class="fact"><b>CBR × VBR</b><span>Bitrate constante (CBR) ou variável (VBR), que gasta mais bits nos trechos complexos.</span></div>
+   </div>
+   <div class="note"><b>Contêiner ≠ codec.</b> O contêiner é a “caixa” (.wav, .m4a, .mp4, .ogg, .mkv); o codec é a forma de codificar o som dentro dela (PCM, AAC, Opus…). Um .m4a, por exemplo, normalmente traz áudio AAC.</div>
+   <div class="note w"><b>Atenção:</b> converter de um formato com perdas para outro (MP3 → AAC) <b>acumula</b> perdas. Sempre guarde um original em WAV ou FLAC.</div>
+  </div>
+ </div>
+
+ <!-- TRATAMENTO -->
+ <div class="pane">
+  <div class="card">
+   <h3>Fluxo recomendado de tratamento</h3>
+   <div class="steps">
+    <div><em>1</em><b>Gravar bem</b><span>Ambiente silencioso e picos em torno de −12 dBFS, deixando folga.</span></div>
+    <div><em>2</em><b>Limpar</b><span>Passa-altas contra zumbido e redução de ruído de fundo.</span></div>
+    <div><em>3</em><b>Editar</b><span>Cortar silêncios e erros; fades nas pontas evitam “clicks”.</span></div>
+    <div><em>4</em><b>Equalizar</b><span>Ajustar graves, médios e agudos para clareza.</span></div>
+    <div><em>5</em><b>Comprimir</b><span>Diminuir a diferença entre partes fortes e fracas.</span></div>
+    <div><em>6</em><b>Normalizar</b><span>Levar o pico ao nível alvo (ex.: −1 dBFS).</span></div>
+    <div><em>7</em><b>Exportar</b><span>Escolher formato; usar dither ao reduzir os bits.</span></div>
+   </div>
+  </div>
+  <div class="card">
+   <h3>Técnicas</h3>
+   <div class="facts">
+    <div class="fact"><b>Redução de ruído</b><span>Aprende o “perfil espectral” do ruído num trecho silencioso e o subtrai de todo o áudio. Exagerar gera um som “metálico”.</span></div>
+    <div class="fact"><b>Normalização</b><span>Aplica um ganho único para atingir um nível alvo. Por <b>pico</b> (dBFS) ou por <b>volume percebido</b> (LUFS; o Spotify usa cerca de −14 LUFS).</span></div>
+    <div class="fact"><b>Equalização (EQ)</b><span>Aumenta ou reduz faixas de frequência. Ex.: cortar abaixo de 80 Hz em voz remove ronco e vibração.</span></div>
+    <div class="fact"><b>Compressão dinâmica</b><span>Acima do <b>limiar</b>, reduz o volume na <b>razão</b> escolhida (ex.: 4:1). Deixa a voz mais uniforme. Não confundir com compressão de arquivo!</span></div>
+    <div class="fact"><b>Cortes e fades</b><span>Fade-in e fade-out são aumentos/reduções graduais de volume que evitam estalos nas emendas.</span></div>
+    <div class="fact"><b>Dither</b><span>Ruído levíssimo adicionado ao reduzir de 24 para 16 bits, que transforma a distorção de quantização em um chiado imperceptível.</span></div>
+   </div>
+   <div class="note w"><b>Clipping:</b> qualquer amostra acima de 0 dBFS é cortada e gera distorção que não pode ser desfeita. Por isso normalizamos para um pouco abaixo de 0 dB.</div>
+   <div class="row"><button class="btn p" id="goEdit">Abrir o editor de áudio e testar</button></div>
+  </div>
+ </div>
+
+ <!-- GLOSSÁRIO -->
+ <div class="pane">
+  <div class="card">
+   <h3>Glossário</h3>
+   <input type="search" id="gq" placeholder="Buscar termo (ex.: bits, ruído, MIDI)" class="search">
+   <dl class="glos" id="gl"></dl>
+  </div>
+ </div>
+</section>
+
+<!-- ================= LINHA DO TEMPO ================= -->
+<section id="linha">
+ <header class="page-head">
+  <p class="eyebrow">História</p>
+  <h1>Linha do tempo do áudio</h1>
+  <p class="lead">Mais de 160 anos de evolução: da primeira tentativa de “desenhar” o som até o streaming e o áudio espacial.</p>
+ </header>
+ <div class="card tlx" id="tlf"></div>
+ <div class="card tl-controls">
+  <input type="range" id="tl" min="0" max="0" value="0" aria-label="Escolher evento">
+  <div class="row space-between">
+   <div class="row no-margin"><button class="btn" id="tlp">Anterior</button><button class="btn" id="tln">Próximo</button></div>
+   <button class="btn p" id="tlauto">Reproduzir</button>
+  </div>
+ </div>
+ <div class="chips" id="tlc"></div>
+ <div class="vtl" id="tll"></div>
+</section>
+
+<!-- ================= LABORATÓRIO ================= -->
+<section id="lab">
+ <header class="page-head">
+  <p class="eyebrow">Laboratório</p>
+  <h1>Amostragem e quantização</h1>
+  <p class="lead">A linha contínua é o sinal original; os pontos são as amostras já arredondadas para os níveis disponíveis.</p>
+ </header>
+ <div class="card">
+  <canvas id="cv" width="800" height="300"></canvas>
+  <label>Frequência do sinal (ciclos na janela): <b id="vf">3</b><input type="range" id="f" min="1" max="20" value="3"></label>
+  <label>Número de amostras na janela: <b id="vn">32</b><input type="range" id="n" min="4" max="80" value="32"></label>
+  <label>Profundidade (bits): <b id="vb">4</b><input type="range" id="b" min="1" max="8" value="4"></label>
+  <p id="info"></p>
+  <div class="row"><button class="btn" id="labPlay">Ouvir 440 Hz com <span id="vb2">4</span> bits</button><button class="btn" id="labRef">Ouvir referência (32 bits)</button></div>
+  <p class="stat">Com poucos bits o erro de quantização vira um chiado/distorção audível; com 1 bit a senoide vira uma onda quadrada.</p>
+ </div>
+</section>
+
+<!-- ================= SEQUENCIADOR ================= -->
+<section id="midi">
+ <header class="page-head">
+  <p class="eyebrow">Laboratório</p>
+  <h1>Sequenciador MIDI</h1>
+  <p class="lead">Clique na grade para ligar ou desligar notas (cada coluna é um tempo). Em MIDI, o arquivo guarda <b>eventos</b>, não áudio.</p>
+ </header>
+ <div class="card">
+  <canvas id="roll" width="800" height="286" class="clickable"></canvas>
+  <div class="grid2">
+   <label>Andamento: <b id="vt">110</b> BPM<input type="range" id="tempo" min="60" max="200" value="110"></label>
+   <label>Instrumento (canal 1) <select id="inst"><option>sine</option><option>square</option><option>sawtooth</option><option>triangle</option></select></label>
+  </div>
+  <div class="row">
+   <button class="btn p" id="play">Tocar</button><button class="btn" id="sstop">Parar</button>
+   <label><input type="checkbox" id="sloop"> Repetir</label>
+  </div>
+  <div class="row">
+   <button class="btn" id="sclr">Limpar</button><button class="btn" id="sdef">Melodia exemplo</button>
+   <button class="btn" id="smid">Exportar .mid</button>
+  </div>
+  <p class="stat" id="sinfo"></p>
+ </div>
+</section>
+
+<!-- ================= MÍDIAS ================= -->
+<section id="midias">
+ <header class="page-head">
+  <p class="eyebrow">Mídias do grupo</p>
+  <h1>As 6 mídias originais</h1>
+  <p class="lead">Todo o processamento acontece no próprio navegador. Nenhum arquivo é enviado para a internet.</p>
+ </header>
+ <div class="tabs" data-tabs id="mtabs">
+  <button class="on">1. Matricial</button><button>2. Vetorial</button><button>3. Áudio</button><button>4. MIDI</button><button>5. Vídeo</button><button>6. Animação</button>
+ </div>
+
+ <!-- 1 IMAGEM -->
+ <div class="pane on card">
+  <h3>Imagem matricial — editor com antes e depois</h3>
+  <p class="stat">Carregue <b>uma</b> foto e arraste sobre a imagem para comparar o original com o resultado.</p>
+  <div class="row"><input type="file" accept="image/*" id="fimg"><button class="btn" id="idemo">Imagem de exemplo</button></div>
+  <div class="ba" id="ba"><canvas id="cA"></canvas><canvas id="cB" style="clip-path:inset(0 0 0 50%)"></canvas><div class="hd" id="hd"></div><span class="tag" style="left:8px">Antes</span><span class="tag" style="right:8px">Depois</span></div>
+  <div class="grid2">
+   <label>Brilho: <b id="vbr">0</b><input type="range" id="ibr" min="-100" max="100" value="0"></label>
+   <label>Contraste: <b id="vct">0</b><input type="range" id="ict" min="-100" max="100" value="0"></label>
+   <label>Saturação: <b id="vsa">100</b>%<input type="range" id="isa" min="0" max="200" value="100"></label>
+   <label>Temperatura (frio ↔ quente): <b id="vte">0</b><input type="range" id="ite" min="-50" max="50" value="0"></label>
+   <label>Nitidez: <b id="vsh">0</b>%<input type="range" id="ish" min="0" max="200" value="0"></label>
+   <label>Redução de ruído (filtro mediana): <b id="vnr">0</b><input type="range" id="inr" min="0" max="3" value="0"></label>
+  </div>
+  <div class="row"><label><input type="checkbox" id="ilv"> Auto-níveis (corrige exposição e cor)</label><label><input type="checkbox" id="igr"> Preto e branco</label></div>
+  <p class="stat tight">Histograma de luminância — barras cinza: antes · linha colorida: depois</p>
+  <canvas id="hist" width="512" height="90"></canvas>
+  <div class="row"><button class="btn" id="irst">Restaurar</button><button class="btn" id="iauto">Ajuste automático</button><button class="btn p" id="ipng">Baixar PNG</button><button class="btn" id="ijpg">Baixar JPEG (85%)</button></div>
+  <p class="stat" id="iinfo"></p>
+ </div>
+
+ <!-- 2 VETORIAL -->
+ <div class="pane card">
+  <h3>Imagem vetorial — cadeia de digitalização (SVG)</h3>
+  <svg id="vsvg" viewBox="0 0 720 150" class="chain" role="img" aria-label="Cadeia do som analógico ao digital">
+   <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="currentColor"/></marker></defs>
+   <g font-size="13" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif">
+    <rect x="10" y="40" width="110" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="65" y="75" fill="currentColor">Microfone</text>
+    <rect x="160" y="40" width="110" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="215" y="67" fill="currentColor">Filtro<tspan x="215" dy="16">anti-aliasing</tspan></text>
+    <rect x="310" y="40" width="110" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="365" y="75" fill="currentColor">Amostragem</text>
+    <rect x="460" y="40" width="110" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="515" y="75" fill="currentColor">Quantização</text>
+    <rect x="610" y="40" width="100" height="60" rx="6" fill="#c2410c"/><text x="660" y="75" fill="#fff" font-weight="600">Arquivo</text>
+    <path d="M120 70h36M270 70h36M420 70h36M570 70h36" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+   </g>
+  </svg>
+  <div class="row"><button class="btn" id="svgdl">Baixar SVG</button><span class="stat">Vetorial: amplie a página — o desenho não perde qualidade.</span></div>
+ </div>
+
+ <!-- 3 ÁUDIO -->
+ <div class="pane card">
+  <h3>Áudio digitalizado — editor com antes e depois</h3>
+  <p class="stat">Carregue <b>um</b> áudio (ou grave pelo microfone). A redução de ruído aprende o perfil do ruído nos trechos mais silenciosos e o subtrai do espectro.</p>
+  <div class="row"><input type="file" accept="audio/*" id="faud"><button class="btn" id="arec">Gravar</button><button class="btn" id="ademo">Exemplo com ruído</button><button class="btn" id="tone">Tom 440 Hz</button></div>
+  <p class="stat" id="ast"></p>
+  <p class="wave-label">Antes</p>
+  <div class="wv"><canvas id="wA" width="800" height="110"></canvas><i id="phA"></i></div>
+  <div class="row"><button class="btn" id="pA">Ouvir antes</button><span class="stat" id="sA"></span></div>
+  <p class="wave-label">Depois</p>
+  <div class="wv"><canvas id="wB" width="800" height="110"></canvas><i id="phB"></i></div>
+  <div class="row"><button class="btn" id="pB">Ouvir depois</button><button class="btn" id="astop">Parar</button><span class="stat" id="sB"></span></div>
+  <div class="grid2">
+   <label>Filtro passa-altas (remove zumbido): <b id="vahp">80</b> Hz<input type="range" id="ahp" min="0" max="400" step="10" value="80"></label>
+   <label>Redução de ruído: <b id="vanr">60</b>%<input type="range" id="anr" min="0" max="100" value="60"></label>
+   <label>Fade-in: <b id="vafi">0.0</b> s<input type="range" id="afi" min="0" max="3" step="0.1" value="0"></label>
+   <label>Fade-out: <b id="vafo">0.0</b> s<input type="range" id="afo" min="0" max="3" step="0.1" value="0"></label>
+   <label>Cortar início: <b id="vats">0.00</b> s<input type="range" id="ats" min="0" max="5" step="0.05" value="0"></label>
+   <label>Cortar fim: <b id="vate">0.00</b> s<input type="range" id="ate" min="0" max="5" step="0.05" value="0"></label>
+   <label><input type="checkbox" id="anorm" checked> Normalizar pico para <b id="vatg">-1</b> dBFS<input type="range" id="atg" min="-12" max="0" step="0.5" value="-1"></label>
+  </div>
+  <div class="row"><button class="btn p" id="awav">Baixar WAV tratado</button></div>
+ </div>
+
+ <!-- 4 MIDI -->
+ <div class="pane card">
+  <h3>Música MIDI — player</h3>
+  <p class="stat">Carregue o .mid do grupo: o arquivo é lido e tocado aqui mesmo por um sintetizador Web Audio (canal 10 = bateria).</p>
+  <div class="row"><input type="file" accept=".mid,.midi,audio/midi" id="mf"><button class="btn" id="mseq">Usar a sequência do Sequenciador</button></div>
+  <canvas id="mroll" width="800" height="200"></canvas>
+  <div class="row"><button class="btn p" id="mplay" disabled>Tocar</button><button class="btn" id="mstop">Parar</button><label>Timbre <select id="minst"><option>triangle</option><option>sine</option><option>square</option><option>sawtooth</option></select></label><a id="ml" style="display:none" download>Baixar arquivo MIDI</a></div>
+  <p class="stat" id="minfo">Nenhum arquivo carregado.</p>
+ </div>
+
+ <!-- 5 VÍDEO -->
+ <div class="pane card">
+  <h3>Vídeo autoral</h3>
+  <div class="drop">Arquivo MP4 (H.264/AAC) <input type="file" accept="video/*" id="vf2"></div>
+  <video id="vid" controls></video>
+  <p class="stat" id="vinfo"></p>
+  <div class="row"><button class="btn" id="vcap">Salvar quadro atual (PNG)</button><button class="btn" id="vtoimg">Enviar quadro ao editor de imagem</button></div>
+ </div>
+
+ <!-- 6 ANIMAÇÃO -->
+ <div class="pane card">
+  <h3>Animação — propagação da onda sonora</h3>
+  <canvas id="an" width="800" height="200"></canvas>
+  <div class="grid2">
+   <label>Velocidade<input type="range" id="sp" min="0" max="10" value="4"></label>
+   <label>Frequência<input type="range" id="fr" min="1" max="10" value="3"></label>
+   <label>Amplitude<input type="range" id="am" min="5" max="80" value="60"></label>
+  </div>
+ </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz">
+ <header class="page-head">
+  <p class="eyebrow">Avaliação</p>
+  <h1>Quiz</h1>
+  <p class="lead">Cinco perguntas sorteadas a cada rodada.</p>
+ </header>
+ <div class="card" id="qbox"></div>
+</section>
+
+</main>
+
+<script src="js/utils.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/timeline.js"></script>
+<script src="js/teoria.js"></script>
+<script src="js/lab.js"></script>
+<script src="js/synth.js"></script>
+<script src="js/sequencer.js"></script>
+<script src="js/midi-player.js"></script>
+<script src="js/image-editor.js"></script>
+<script src="js/svg.js"></script>
+<script src="js/audio-editor.js"></script>
+<script src="js/video.js"></script>
+<script src="js/animation.js"></script>
+<script src="js/quiz.js"></script>
+</body>
+</html>
